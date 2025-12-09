@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>F1 Driver Guessing Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 40px;
+            background-color: #f0f4ff;
+        }
+        #gamebox {
+            width: 380px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #000;
+            background: white;
+        }
+        input {
+            padding: 10px;
+            width: 80%;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        h2 {
+            color: #d80303;
+        }
+        #wordbank {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #888;
+            border-radius: 8px;
+            background-color: #fafafa;
+            font-size: 0.9em;
+            line-height: 1.5em;
+        }
+        #playAgainBtn {
+            display: none; /* hidden until needed */
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+    <link rel="stylesheet" href="../styles/styles.css">
+    <link rel="stylesheet" href="../styles/layoutstyes.css">
+<body>
+    <div class="common header">    
+    <span class="subheader">
+        </q> <a href="../index.html" id="top">Home</a>
+        <a href="#">Formula 1 Game</a> <br>
+        <a href="scratchpage.html">My Passion</a>
+        <a href="resume.html">Resume</a>
+    </span>
+    </div>
+
+<div id="gamebox">
+    <h2>F1 Driver Guessing Game</h2>
+    <p>Guess which 2025 Formula 1 driver I'm thinking of!</p>
+
+    <input id="guessInput" type="text" placeholder="Enter driver name">
+    <br>
+    <button onclick="checkGuess()">Guess</button>
+
+    <p id="result"></p>
+
+    <!-- PLAY AGAIN BUTTON -->
+    <button id="playAgainBtn" onclick="newGame()">Play Again</button>
+
+    <h3>Driver Options</h3>
+    <div id="wordbank">
+        Lando Norris • Max Verstappen • Oscar Piastri • George Russell • Charles Leclerc • Lewis Hamilton • Kimi Antonelli • Alex Albon • Carlos Sainz • Fernando Alonso • Nico Hulkenberg • Isack Hadjar • Oliver Bearman • Liam Lawson • Esteban Ocon • Lance Stroll • Yuki Tsunoda • Pierre Gasly • Gabriel Bortoleto • Franco Colapinto • Jack Doohan
+    </div>
+</div>
+
+<script>
+    // Driver list
+    let drivers = [
+        "Lando Norris", "Max Verstappen", "Oscar Piastri", "George Russell",
+        "Charles Leclerc", "Lewis Hamilton", "Kimi Antonelli", "Alex Albon",
+        "Carlos Sainz", "Fernando Alonso", "Nico Hulkenberg", "Isack Hadjar",
+        "Oliver Bearman", "Liam Lawson", "Esteban Ocon", "Lance Stroll",
+        "Yuki Tsunoda", "Pierre Gasly", "Gabriel Bortoleto", "Franco Colapinto", "Jack Doohan"
+    ];
+
+    let secretDriver = "";
+
+    function newGame() {
+        // Pick a new random driver
+        secretDriver = drivers[Math.floor(Math.random() * drivers.length)];
+
+        // Reset UI
+        document.getElementById("result").textContent = "";
+        document.getElementById("guessInput").value = "";
+        document.getElementById("playAgainBtn").style.display = "none";
+    }
+
+    // Start first game
+    newGame();
+
+    function checkGuess() {
+        let guess = document.getElementById("guessInput").value.trim();
+        let result = document.getElementById("result");
+        let playAgainBtn = document.getElementById("playAgainBtn");
+
+        if (guess.toLowerCase() === secretDriver.toLowerCase()) {
+            result.textContent = "🏁 Correct! You guessed " + secretDriver + "!";
+            playAgainBtn.style.display = "inline-block";
+        } else {
+            result.textContent = "❌ Not correct — try again!";
+        }
+    }
+</script>
+
+</body>
+</html>
